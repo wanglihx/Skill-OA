@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOA 智能诊疗管理系统 · Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-left">
+    <div class="logo-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="13" stroke="#1976D2" stroke-width="2" fill="#E8F4FD"/>
+        <path d="M9 10 Q14 6 19 10 Q20 14 19 18 Q14 22 9 18 Q8 14 9 10Z" fill="#1976D2" opacity="0.3" stroke="#1976D2" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="3" fill="#1976D2"/>
+      </svg>
+    </div>
+    <h1 class="top-bar-title">KOA 智能诊疗管理系统 · Demo</h1>
+  </div>
+  <div class="role-toggle" id="roleToggle">
+    <button class="role-btn active" data-role="patient">患者模式</button>
+    <button class="role-btn" data-role="doctor">医生模式</button>
+  </div>
+  <nav class="scenario-tabs" id="scenarioTabs">
+    <button class="tab active" data-scenario="0">首诊流程</button>
+    <button class="tab" data-scenario="1">知识问答</button>
+    <button class="tab" data-scenario="2">影像分析</button>
+    <button class="tab" data-scenario="3">步态分析</button>
+    <button class="tab" data-scenario="4">康复指导</button>
+  </nav>
+  <button class="next-btn" id="nextBtn">
+    <span>下一步</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+      <path d="M6 3l5 5-5 5V3z"/>
+    </svg>
+  </button>
+</header>
+
+<main class="main-layout">
+  <section class="panel-left" id="chatPanel">
+    <div class="panel-header">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="#1976D2"><path d="M2 2h14a1 1 0 011 1v9a1 1 0 01-1 1H5l-3 3V3a1 1 0 011-1z"/></svg>
+      <span>对话窗口</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-welcome">
+        <div class="welcome-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="#1976D2" stroke-width="2" fill="#E8F4FD"/>
+            <path d="M16 18 Q24 12 32 18 Q34 24 32 30 Q24 36 16 30 Q14 24 16 18Z" fill="#1976D2" opacity="0.2" stroke="#1976D2" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="5" fill="#1976D2"/>
+          </svg>
+        </div>
+        <p>请点击「下一步」开始模拟对话</p>
+        <p class="welcome-sub">当前场景：<strong id="welcomeScenario">首诊流程</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel-right">
+    <section class="panel-profile" id="profilePanel">
+      <div class="panel-header">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="#1976D2"><circle cx="9" cy="6" r="4"/><path d="M1 16c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+        <span>患者档案（记忆层）</span>
+      </div>
+      <div class="profile-content" id="profileContent">
+        <table class="profile-table" id="profileTable">
+          <tbody id="profileBody">
+            <tr><td class="profile-label">姓名</td><td class="profile-value" id="pf-name">--</td></tr>
+            <tr><td class="profile-label">年龄</td><td class="profile-value" id="pf-age">--</td></tr>
+            <tr><td class="profile-label">性别</td><td class="profile-value" id="pf-gender">--</td></tr>
+            <tr><td class="profile-label">BMI</td><td class="profile-value" id="pf-bmi">--</td></tr>
+            <tr><td class="profile-label">主诉</td><td class="profile-value" id="pf-chief">--</td></tr>
+            <tr><td class="profile-label">既往史</td><td class="profile-value" id="pf-history">--</td></tr>
+            <tr><td class="profile-label">KL分级</td><td class="profile-value" id="pf-kl">--</td></tr>
+            <tr><td class="profile-label">诊断</td><td class="profile-value" id="pf-diagnosis">--</td></tr>
+            <tr><td class="profile-label">治疗方案</td><td class="profile-value" id="pf-treatment">--</td></tr>
+            <tr><td class="profile-label">康复计划</td><td class="profile-value" id="pf-rehab">--</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-routing" id="routingPanel">
+      <div class="panel-header">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="#1976D2"><path d="M2 9h4l2-4 3 8 2-4h3"/></svg>
+        <span>技能路由链（调度路径）</span>
+      </div>
+      <div class="routing-content" id="routingContent">
+        <div class="routing-chain" id="routingChain"></div>
+        <div class="routing-legend" id="routingLegend">
+          <span class="legend-item"><span class="legend-dot pending"></span>待执行</span>
+          <span class="legend-item"><span class="legend-dot active"></span>执行中</span>
+          <span class="legend-item"><span class="legend-dot completed"></span>已完成</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
